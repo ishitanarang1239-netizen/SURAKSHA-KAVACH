@@ -1,0 +1,66 @@
+import React, { useState, useEffect } from 'react';
+import { StyleSheet, View, Text, TouchableOpacity, Alert } from 'react-native';
+import MapboxGL from '@react-native-mapbox-gl/maps'; // Mobile 3D Map library
+
+// Mapbox Token (Real 3D maps ke liye zaroori hai)
+MapboxGL.setAccessToken('YOUR_MAPBOX_ACCESS_TOKEN');
+
+export default function AntiTraffickingApp() {
+  const [agentSignal, setAgentSignal] = useState("Waiting for K12 signals...");
+  const [targetKothi, setTargetKothi] = useState(null);
+
+  // Simulation: Maan lijiye agent ne WhatsApp/Signal se K12 code bheja
+  const listenToAgents = () => {
+    // Live database se connect hokar signal yahan aayega
+    setAgentSignal("🚨 ALERT: K12-RED-KOTHI-42 Received!");
+    setTargetKothi([77.2167, 28.6139]); // Delhi Red Light area coordinates
+    Alert.alert("🚨 New Agent Signal", "K12 Code: Kothi 42 active.");
+  };
+
+  // Remote Control Emergency Button Function
+  const triggerRemoteRescue = () => {
+    Alert.alert(
+      "🚨 EMERGENCY ACTION LAUNCHED",
+      `1. Target Locked: Kothi 42\n2. Live coordinates sent to nearest Police Station.\n3. AHTU Backups dispatched.`
+    );
+  };
+
+  return (
+    <View style={styles.container}>
+      {/* 1. TOP STATUS BAR FOR AGENT CODES */}
+      <View style={styles.statusCard}>
+        <Text style={styles.statusText}>{agentSignal}</Text>
+      </View>
+
+      {/* 2. REAL 3D MOBILE MAP CONTAINER */}
+      <MapboxGL.MapView 
+        style={styles.map} 
+        styleURL={MapboxGL.StyleURL.Dark} // Night operations ke liye dark theme
+        pitch={60} // Map tilt karne ke liye taaki buildings 3D dikhein
+      >
+        <MapboxGL.Camera
+          zoomLevel={16}
+          centerCoordinate={[77.2167, 28.6139]}
+        />
+        {/* 3D Buildings automatically load on this view */}
+      </MapboxGL.MapView>
+
+      {/* 3. APP'S MAIN EMERGENCY BUTTON */}
+      <View style={styles.actionContainer}>
+        <TouchableOpacity style={styles.emergencyButton} onPress={triggerRemoteRescue}>
+          <Text style={styles.buttonText}>🚨 REMOTE EMERGENCY RAID</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#0f172a' },
+  map: { flex: 1 },
+  statusCard: { position: 'absolute', top: 50, left: 20, right: 20, backgroundColor: 'rgba(30, 41, 59, 0.9)', padding: 15, borderRadius: 10, zIndex: 10, borderWidth: 1, borderColor: '#ef4444' },
+  statusText: { color: '#4ade80', fontWeight: 'bold', textAlign: 'center' },
+  actionContainer: { position: 'absolute', bottom: 40, left: 20, right: 20, zIndex: 10 },
+  emergencyButton: { backgroundColor: '#dc2626', padding: 20, borderRadius: 15, alignItems: 'center', shadowColor: '#dc2626', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.5, shadowRadius: 10, elevation: 8 },
+  buttonText: { color: 'white', fontSize: 18, fontWeight: 'bold' }
+});
