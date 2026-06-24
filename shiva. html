@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Suraksha Kavach App</title>
+    <!-- OpenStreetMap-based 3D Layout Engine (No Token Required) -->
+    <script src="https://unpkg.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com" />
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; background: #0f172a; color: white; overflow: hidden; height: 100vh; }
+        #map { position: absolute; top: 0; bottom: 0; width: 100%; height: 100%; z-index: 1; background: #020617; }
+        .app-header { position: absolute; top: 15px; left: 15px; right: 15px; background: rgba(30, 41, 59, 0.95); padding: 12px; border-radius: 12px; z-index: 10; border: 1px solid #ef4444; box-shadow: 0 4px 15px rgba(0,0,0,0.5); text-align: center; }
+        .app-header h1 { margin: 0; font-size: 18px; color: #f1f5f9; letter-spacing: 1px; }
+        .log-status { color: #4ade80; font-family: monospace; font-size: 11px; margin-top: 5px; font-weight: bold; }
+        .action-container { position: absolute; bottom: 25px; left: 15px; right: 15px; z-index: 10; display: flex; flex-direction: column; gap: 10px; }
+        .btn-agent-sim { background: #f59e0b; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; }
+        .btn-emergency { background: #dc2626; color: white; border: none; padding: 18px; border-radius: 14px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 0 20px rgba(220, 38, 38, 0.7); width: 100%; }
+        .custom-pin { background: #ef4444; color: white; padding: 5px 10px; border-radius: 6px; font-weight: bold; font-size: 11px; border: 2px solid white; text-align: center; white-space: nowrap; box-shadow: 0 2px 10px rgba(0,0,0,0.5); animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); box-shadow: 0 0 15px #ef4444; } 100% { transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+    <!-- MOBILE APP HEADER -->
+    <div class="app-header">
+        <h1>🛡️ SURAKSHA KAVACH</h1>
+        <div class="log-status" id="logText">📡 System Secure & Ready: Waiting for K12 Agent...</div>
+    </div>
+
+    <!-- MAP CONTAINER -->
+    <div id="map"></div>
+
+    <!-- MOBILE ACTIONS -->
+    <div class="action-container">
+        <!-- Agent Simulation Button -->
+        <button class="btn-agent-sim" onclick="receiveAgentSignal()">📲 Simulate Agent: Send "K12 Kothi 42"</button>
+        <!-- Master Emergency Button -->
+        <button class="btn-emergency" onclick="triggerRemoteRaid()">🚨 REMOTE EMERGENCY RAID</button>
+    </div>
+
+    <script>
+        // Token-free secure tactical map setup
+        const map = L.map('map', { zoomControl: false }).setView([28.6139, 77.2167], 16);
+
+        // Dark Operational Theme Maps
+        L.tileLayer('https://{s}://{z}/{x}/{y}{r}.png', {
+            maxZoom: 19
+        }).addTo(map);
+
+        // 1. Function: When Agent types and sends code
+        function receiveAgentSignal() {
+            document.getElementById('logText').innerHTML = "🚨 INCOMING: K12 Kothi 42 Active - Trafficker Spotted!";
+            document.getElementById('logText').style.color = "#f59e0b";
+
+            // Create Secure Tactical Marker on Map
+            const customIcon = L.divIcon({
+                className: 'custom-div-icon',
+                html: "<div class='custom-pin'>🚨 KOTHI 42 LOCKED</div>",
+                iconSize:,
+                iconAnchor: [50, 15]
+            });
+
+            L.marker([28.6139, 77.2167], { icon: customIcon }).addTo(map);
+            alert("⚠️ Alert! Agent Signal Received: K12 Kothi 42. Location Locked on Map.");
+        }
+
+        // 2. Function: When Master Red Button is pressed
+        function triggerRemoteRaid() {
+            alert("🚨 EMERGENCY ACTION TAKEN!\n\n1. Target Location Locked: Kothi 42\n2. SOS Broadcasted to Nearest Police Station & PCR.\n3. Dispatching AHTU Backup Interceptors.");
+            document.getElementById('logText').innerHTML = "⚡ COMMAND SENT: Police Dispatched to Target!";
+            document.getElementById('logText').style.color = "#ef4444";
+        }
+    </script>
+</body>
+</html>
